@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lome 界面草稿 v0.5 · 我们的花园</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/lxgwwenkai-regular.css">
+<style>
+:root{--tp:#5E5246;--ts:#8A7D84;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--hand:"LXGW WenKai","Kaiti SC","KaiTi",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#E7E2DA}
+body{font-family:var(--sans);color:var(--tp);-webkit-font-smoothing:antialiased;padding:24px 0}
+svg.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* boards */
+.board{width:max-content;padding:54px 64px 60px;background:#F7F3EE;margin:0 auto 24px;border-radius:6px}
+.bh{max-width:1320px;margin-bottom:34px}
+.kicker{font-size:13px;letter-spacing:.18em;color:#A0788A;font-weight:700}
+.bh h2{font-family:var(--hand);font-size:36px;line-height:1.3;font-weight:400;margin:6px 0 10px;color:#4F4539}
+.bh p{font-size:15px;line-height:1.85;color:var(--tp);max-width:1000px}
+.row{display:flex;gap:48px;align-items:flex-start}
+figure{width:410px;flex:none}
+.device{width:410px;padding:10px;border-radius:58px;background:#2B2622;box-shadow:inset 0 0 0 1.5px #4d463f,0 30px 54px -24px rgba(70,55,40,.45)}
+figcaption{padding:22px 8px 0}
+figcaption h3{font-size:17px;font-weight:700;display:flex;gap:10px;align-items:center;color:#4F4539}
+figcaption h3 i{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#9C8BA8;border-radius:5px;padding:2px 7px;letter-spacing:.04em}
+ul.pts{list-style:none;margin-top:10px;font-size:13.5px;line-height:1.75;color:var(--tp)}
+ul.pts li{position:relative;padding-left:15px;margin-bottom:5px}
+ul.pts li::before{content:"";position:absolute;left:1px;top:.72em;width:6px;height:6px;border-radius:50%;background:#B7CFA8}
+ul.pts b{color:#4F4539}
+.tagk{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:4px;line-height:18px;vertical-align:1px}
+.tagk.new{background:#E9E0F3;color:#6E5690}.tagk.keep{background:#E4EEDC;color:#46704F}.tagk.try{background:#FBEBD5;color:#8C6236}
+
+/* phone */
+.phone{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;isolation:isolate;background:#FBF8F3;color:var(--ink)}
+.phone>svg.bg{position:absolute;left:0;top:0;width:390px;height:844px;display:block}
+.sb{position:absolute;z-index:20;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:4px 26px 0 42px;font:600 16px/1 var(--sans);color:var(--ink)}
+.sb .ic{display:flex;gap:6px;align-items:center}.sb svg{fill:currentColor}
+.island{position:absolute;z-index:21;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#0b0a09}
+.hi{position:absolute;z-index:21;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:var(--ink);opacity:.8}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--glassB);box-shadow:0 10px 30px -18px rgba(60,48,40,.45)}
+.card{position:absolute;z-index:5;left:16px;right:16px;border-radius:26px;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.9);box-shadow:0 16px 36px -24px rgba(60,48,40,.5);color:#5E5246}
+.cb{position:absolute;z-index:10;top:56px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.cb svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cb.av{overflow:hidden;padding:0}
+.cb.av svg{width:40px;height:40px;stroke:none}
+.htitle{position:absolute;z-index:10;top:54px;left:0;right:0;text-align:center;pointer-events:none}
+.htitle b{display:block;font-family:var(--hand);font-weight:400;font-size:26px;letter-spacing:.02em;line-height:1.2;color:var(--ink);text-shadow:0 0 14px var(--halo)}
+.htitle small{display:block;font-size:11.5px;letter-spacing:.2em;color:var(--inkS);margin-top:2px}
+.ptitle{position:absolute;z-index:10;top:56px;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:500;letter-spacing:.12em;color:var(--ink)}
+.bubble{position:absolute;z-index:10;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:16px}
+.bubble i{width:4.5px;height:4.5px;border-radius:50%;background:var(--ink);opacity:.55}
+.bubble::after{content:"";position:absolute;left:5px;bottom:-5px;width:10px;height:10px;border-radius:0 0 0 10px;background:inherit;border-left:1px solid var(--glassB);border-bottom:1px solid var(--glassB);clip-path:polygon(0 0,100% 0,0 100%)}
+.clouds{position:absolute;z-index:10;left:0;right:0;top:676px;display:flex;justify-content:center;gap:12px}
+.cl{position:relative;width:92px;height:44px}
+.cl>svg{position:absolute;inset:0;width:92px;height:44px;overflow:visible}
+.cl span{position:absolute;inset:0;top:4px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13.5px;font-weight:500;color:#5E5246}
+.cl span svg{width:16px;height:16px}
+.nav{position:absolute;z-index:10;left:22px;right:22px;top:746px;height:66px;border-radius:33px;display:flex;justify-content:space-around;align-items:center;padding:0 10px}
+.nav .it{position:relative;width:70px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;letter-spacing:.06em;color:var(--ink)}
+.nav .it svg{width:26px;height:26px;display:block;overflow:visible}
+.nav .it .dot{position:absolute;top:-1px;right:17px;width:8px;height:8px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 2px var(--glassSolid)}
+.toast{position:absolute;z-index:12;top:126px;left:50%;transform:translateX(-50%);height:38px;border-radius:19px;display:flex;align-items:center;gap:7px;padding:0 18px 0 14px;font-size:13.5px;white-space:nowrap;color:var(--ink)}
+.toast svg{width:16px;height:16px}
+.todaytag{position:absolute;z-index:10;height:26px;border-radius:13px;display:flex;align-items:center;gap:5px;padding:0 10px 0 8px;font-size:11.5px;color:var(--ink);white-space:nowrap}
+.todaytag i{width:6px;height:6px;border-radius:50%;background:var(--accD);box-shadow:0 0 0 3px color-mix(in srgb,var(--accD) 25%,transparent)}
+
+/* sub pages */
+.tabs{position:absolute;z-index:6;left:16px;right:16px;height:40px;border-radius:20px;display:flex;padding:3px;gap:3px}
+.tabs>div{flex:1;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;color:#8A7D84}
+.tabs>div.on{background:#fff;color:#4F4539;font-weight:500;box-shadow:0 4px 12px -6px rgba(60,48,40,.35)}
+.bd{min-width:17px;height:17px;border-radius:9px;background:var(--accD);color:#fff;font-size:10.5px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px}
+.chip{position:absolute;z-index:6;height:32px;border-radius:16px;display:flex;align-items:center;gap:5px;padding:0 13px 0 11px;font-size:12.5px;color:#5E5246}
+.chip svg{width:14px;height:14px;fill:none;stroke:#5E5246;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chip.acc{background:var(--acc);border:1px solid rgba(255,255,255,.9);font-weight:500}
+.mh{display:flex;align-items:flex-end;justify-content:space-between;padding:0 6px 10px}
+.mh b{font-family:var(--hand);font-weight:400;font-size:30px;line-height:1}
+.mh b small{font-family:var(--sans);font-size:12px;color:#8A7D84;margin-left:6px;letter-spacing:.06em}
+.mh .ar{display:flex;gap:8px}
+.mh .ar span{width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 8px -3px rgba(60,48,40,.35);display:grid;place-items:center}
+.mh .ar svg{width:13px;height:13px;fill:none;stroke:#8A7D84;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wk,.days{display:grid;grid-template-columns:repeat(7,1fr)}
+.wk div{text-align:center;font-size:11.5px;color:#A79BA2;padding-bottom:6px;letter-spacing:.06em}
+.days>div{height:54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding-bottom:5px;position:relative}
+.days svg{width:28px;height:28px;overflow:visible}
+.days span{font-size:11px;line-height:13px;color:#8A7D84;font-variant-numeric:tabular-nums}
+.days .today span{background:var(--accD);color:#fff;border-radius:7px;padding:0 6px;font-weight:700}
+.days .dim span{color:#D5CDD1}
+.lg{display:flex;gap:18px;justify-content:center;font-size:11.5px;color:#8A7D84;padding-top:10px;border-top:1px solid rgba(94,82,70,.07)}
+.lg span{display:flex;align-items:center;gap:4px}.lg svg{width:16px;height:16px;overflow:visible}
+.rowx{display:flex;align-items:center;gap:10px;padding:0 18px;font-size:15px}
+.rowx .chev{margin-left:auto;color:#C2B8BD;font-size:18px}
+.tag2{font-size:11.5px;line-height:1.5;color:#7E5F1E;background:#FFF5D9;border-radius:12px;padding:5px 10px;text-align:right}
+.btn2{position:absolute;z-index:6;height:60px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:16px;font-weight:500;color:#4F4539;border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 26px -18px rgba(60,48,40,.6)}
+.btn2 small{font-size:11.5px;color:#8A7D84;font-weight:400;margin-top:1px}
+.note{position:absolute;z-index:5;width:172px;padding:20px 15px 11px;border-radius:14px;background:var(--paper,#FFFDF8);font-family:var(--hand);font-size:15.5px;line-height:1.6;color:#4F4539;box-shadow:0 14px 26px -18px rgba(60,48,40,.55),0 1px 2px rgba(60,48,40,.06)}
+.note .pin{position:absolute;top:-9px;left:50%;margin-left:-6px;width:12px;height:22px}
+.note .ft{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-family:var(--sans);font-size:10.5px;color:#A79BA2}
+.note .ft svg{width:12px;height:12px}
+.hist .r{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(94,82,70,.07)}
+.hist .r:first-of-type{border-top:0}
+.hist .r>svg{width:40px;height:30px;flex:none;overflow:visible}
+.hist .t{flex:1;font-size:14px;line-height:1.4}
+.hist .t small{display:block;font-size:11.5px;color:#8A7D84}
+.hist .go{font-size:12.5px;color:#8A7D84;white-space:nowrap}
+.hist .go.a{color:var(--accD);font-weight:700}
+.cd{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--accD);background:var(--accL);border-radius:12px;padding:3px 10px}
+.cd svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cta{position:absolute;z-index:10;left:50%;top:754px;margin-left:-92px;width:184px;height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15.5px;font-weight:500;color:#4F4539;background:var(--acc);border:1px solid rgba(255,255,255,.9);box-shadow:0 16px 28px -16px rgba(60,48,40,.6)}
+.cta svg{width:18px;height:18px;fill:none;stroke:#4F4539;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.paper{position:absolute;z-index:8;left:26px;right:26px;top:128px;height:500px;border-radius:8px;background:#FFFCF6;box-shadow:0 30px 60px -28px rgba(30,20,40,.65);padding:30px 28px 24px;overflow:hidden}
+.paper .ph{font-size:11px;letter-spacing:.06em;color:#A79BA2}
+.paper .pb{font-family:var(--hand);font-size:17px;line-height:33px;color:#4A4036;margin-top:14px}
+.paper .pb p{text-indent:2em}.paper .pb p.to{text-indent:0}
+.paper .ps{font-family:var(--hand);font-size:16px;text-align:right;margin-top:12px;color:#5E5246}
+.paper>svg.fold{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pbtn{position:absolute;z-index:9;left:50%;top:654px;margin-left:-68px;width:136px;height:46px;border-radius:23px;background:var(--acc);font-size:15px;font-weight:500;color:#4F4539;display:grid;place-items:center;box-shadow:0 14px 26px -14px rgba(0,0,0,.45)}
+.tones{position:absolute;z-index:6;left:16px;right:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tone{position:relative;border-radius:22px;background:rgba(255,255,255,.82);border:1px solid #fff;box-shadow:0 10px 24px -18px rgba(60,48,40,.5);padding:8px 8px 10px}
+.tone .th{height:54px;border-radius:14px;overflow:hidden}
+.tone .th svg{display:block;width:100%;height:100%}
+.tone b{display:block;font-size:13px;margin:7px 4px 0;color:#4F4539}
+.tone small{display:block;font-size:11px;color:#8A7D84;margin:1px 4px 0}
+.tone.on{box-shadow:0 0 0 2.5px var(--accD),0 10px 24px -18px rgba(60,48,40,.5)}
+.tone .ck{position:absolute;right:12px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--accD);display:grid;place-items:center}
+.tone .ck svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* minis + panels */
+.mini{flex:none;border-radius:24px;overflow:hidden;box-shadow:0 18px 34px -22px rgba(60,48,40,.55)}
+.mini>.z{transform-origin:0 0}
+.panel{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 1px 0 rgba(94,82,70,.05),0 14px 30px -24px rgba(60,48,40,.4)}
+.panel h4{font-size:16px;color:#4F4539;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.panel h4 em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:#9C8BA8;border-radius:10px;padding:1px 8px}
+.panel p{font-size:13.5px;line-height:1.75;color:var(--tp)}
+table.map{border-collapse:collapse;font-size:13.5px;line-height:1.55;width:100%}
+table.map th{font-size:12px;color:#8A7D84;font-weight:500;text-align:left;padding:0 10px 8px;border-bottom:1px solid #EEE7E0}
+table.map td{padding:9px 10px;border-bottom:1px solid #F3EEE8;vertical-align:top}
+table.map td:first-child{color:#6B5F4F;white-space:nowrap}
+table.map td b{color:#4F4539}
+.arrow{align-self:center;font-size:22px;color:#C2B4BF;flex:none}
+.fl{display:flex;flex-direction:column;gap:8px;align-items:center;flex:none}
+.fl .cap{font-size:12px;color:#8A7D84;text-align:center;line-height:1.5}
+.fl .cap b{display:block;color:#4F4539;font-size:13px}
+.sq{width:132px;height:132px;border-radius:22px;overflow:hidden;box-shadow:0 12px 26px -20px rgba(60,48,40,.6);background:#fff}
+.sq svg{display:block;width:100%;height:100%}
+.lab{font-size:12px;font-weight:700;color:#A0788A;letter-spacing:.08em;margin:0 0 12px}
+.src{font-size:12px;line-height:1.8;color:#8A7D84}
+.src a{color:#7D6A8F;text-decoration:none;border-bottom:1px solid #DCD2E5}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .55 0"/></filter>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <filter id="soft4" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+  <radialGradient id="bulb"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFE2A0" stop-opacity=".45"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></radialGradient>
+  <path id="heartP" d="M0 6C-6 2-9-1-9-4.5C-9-7.5-6.5-9-4.5-9C-2.5-9-.8-7.6 0-6C.8-7.6 2.5-9 4.5-9C6.5-9 9-7.5 9-4.5C9-1 6 2 0 6Z"/>
+  <path id="sparkP" d="M0-8C1-2.4 2.4-1 8 0C2.4 1 1 2.4 0 8C-1 2.4-2.4 1-8 0C-2.4-1-1-2.4 0-8Z"/>
+  <path id="cloudP" d="M17 40C7 40 2 33 5 26C1 19 8 11 17 13C19 5 30 1 38 6C44-1 58 1 61 10C71 8 80 15 78 24C84 30 79 40 68 40Z"/>
+</defs></svg>
+
+<div id="root"></div>
+
+<script>
+'use strict';
+/* ================= tones: sky + soft furnishings + buttons ================= */
+const T={
+ cream:{k:'cream',name:'奶油',sky:'清晨',def:true,s:['#CFE1F1','#EEF0EE','#FBE6D6'],sun:'#FFF3DA',hf:'#D5E3DC',hm:'#C7DCC7',g:['#DCEAC8','#CBDFB5'],bush:'#BBD3AE',rose:'#F4BFB4',rose2:'#F9D9C9',leaf:'#B3D0A2',arch:'#FFFDF8',archE:'#EBE1D3',cloud:'#FFFFFF',cloudA:.88,petal:'#F7CFC8',
+   ink:'#5E5246',inkS:'#8A7D84',halo:'rgba(255,255,255,.95)',glass:'rgba(255,255,255,.55)',glassB:'rgba(255,255,255,.85)',glassSolid:'#F6F2EE',acc:'#EEDCC0',accL:'#FBF3E6',accD:'#8C6236',btn2:'#D7E8F4',dot:'#E0975A',cap:'#E9C59B',capD:'#D5A672',
+   flw:['#F6C1CC','#FBD9A8','#CFE2F3','#F4B9A9','#E2D4F0','#FFFFFF']},
+ sakura:{k:'sakura',name:'樱粉',sky:'樱花',s:['#F4D5DF','#FBECEE','#FFF1E5'],sun:'#FFF5E6',hf:'#E1E2D9',hm:'#D2DFC9',g:['#DDEACC','#CCDDB9'],bush:'#C1D6B2',rose:'#F3AFC1',rose2:'#F8D2DC',leaf:'#B6D1A5',arch:'#FFFDF8',archE:'#EFDCDD',cloud:'#FFFFFF',cloudA:.9,petal:'#F6BFCD',
+   ink:'#5E5246',inkS:'#8A7D84',halo:'rgba(255,255,255,.95)',glass:'rgba(255,255,255,.55)',glassB:'rgba(255,255,255,.85)',glassSolid:'#FBF0F2',acc:'#F8D2DC',accL:'#FDEDF1',accD:'#A44860',btn2:'#CFE5F8',dot:'#EE8FA7',cap:'#F4C6CF',capD:'#E5A3B3',
+   flw:['#F6B9C8','#FFFFFF','#F9D4DD','#FBE0B8','#E8D6F0','#F3A9BC']},
+ mint:{k:'mint',name:'薄荷',sky:'初夏',s:['#C7E7E2','#EAF5EF','#FAF4DF'],sun:'#FFF8DE',hf:'#CDE2D6',hm:'#B9D8BF',g:['#D3E9C0','#BFDDA8'],bush:'#A9CC98',rose:'#FFFFFF',rose2:'#FBEFC9',leaf:'#A6CB95',arch:'#FFFDF8',archE:'#DCE7DA',cloud:'#FFFFFF',cloudA:.92,petal:'#FFFFFF',
+   ink:'#4F5A4E',inkS:'#7E8C80',halo:'rgba(255,255,255,.95)',glass:'rgba(255,255,255,.55)',glassB:'rgba(255,255,255,.85)',glassSolid:'#EFF6F1',acc:'#CFE6D2',accL:'#EEF7EF',accD:'#3F7550',btn2:'#F3E3C6',dot:'#E59A73',cap:'#B9D9B5',capD:'#97C092',
+   flw:['#FFFFFF','#FBE7A6','#CDE6F3','#F7C9C1','#DDEFC9','#FFF4D2']},
+ mist:{k:'mist',name:'雾蓝',sky:'黄昏',s:['#9FB4D6','#D8CAD8','#F5C6A8'],sun:'#FFDDB8',hf:'#A9B5C9',hm:'#9CB1AA',g:['#B9CDA6','#A6BF93'],bush:'#8FAE8D',rose:'#F5C1B8',rose2:'#FADCCB',leaf:'#97B98A',arch:'#FFF9F1',archE:'#E0D2CC',cloud:'#FFE9E0',cloudA:.75,petal:'#FAD2C2',
+   ink:'#4B4A5E',inkS:'#6F6E86',halo:'rgba(255,240,235,.85)',glass:'rgba(255,255,255,.5)',glassB:'rgba(255,255,255,.8)',glassSolid:'#EFE9EE',acc:'#D3E5F6',accL:'#EEF5FC',accD:'#41658E',btn2:'#F1E3C8',dot:'#E9937E',cap:'#BFD5EC',capD:'#9FBCDD',
+   flw:['#F7C9BE','#FFFFFF','#D6E4F5','#FBDDB0','#E4D6EE','#F4B6A6']},
+ lilac:{k:'lilac',name:'薰衣草',sky:'星夜',night:true,s:['#252C56','#4A4A82','#A68AB8'],sun:'#FFF6DD',hf:'#454B78',hm:'#3C5163',g:['#56705F','#465E50'],bush:'#3F5A4B',rose:'#E9C9EE',rose2:'#F5E3F6',leaf:'#6F8F76',arch:'#EDE6F3',archE:'#B8ACC9',cloud:'#8C8DBB',cloudA:.28,petal:'#E7D3F2',
+   ink:'#FFFFFF',inkS:'rgba(255,255,255,.72)',halo:'rgba(30,30,70,.6)',glass:'rgba(255,255,255,.16)',glassB:'rgba(255,255,255,.3)',glassSolid:'#4A4A80',acc:'#E3D9F0',accL:'#F4EFFA',accD:'#6E5690',btn2:'#DDEBD5',dot:'#F3A6BC',cap:'#D2C3E6',capD:'#B6A2D3',
+   flw:['#F3E6FA','#FFF1C9','#CFE0F8','#F6CFE0','#FFFFFF','#E2D1F4']}
+};
+const V=t=>`--ink:${t.ink};--inkS:${t.inkS};--halo:${t.halo};--glass:${t.glass};--glassB:${t.glassB};--glassSolid:${t.glassSolid};--acc:${t.acc};--accL:${t.accL};--accD:${t.accD};--btn2:${t.btn2};--dot:${t.dot}`;
+
+/* deterministic random */
+const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+
+/* ================= art (all drawn for this draft) ================= */
+const STROKE='stroke="#A8927F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+const CAT_BASE=`<g ${STROKE}>
+ <path d="M28 132C8 128 4 106 16 96" fill="none" stroke-width="8"/><path d="M28 132C8 128 4 106 16 96" fill="none" stroke="#F3F4F6" stroke-width="5"/>
+ <path d="M30 150C26 120 40 100 60 100C80 100 94 120 90 150Z" fill="#CFE5F8"/><path d="M36 142H84" fill="none" stroke="#BAD5EE" stroke-width="2.2"/><path d="M51 104L60 113L69 104" fill="none" stroke="#BAD5EE" stroke-width="2"/>
+ <ellipse cx="45" cy="151" rx="12" ry="7.5" fill="#F5F6F7"/><ellipse cx="75" cy="151" rx="12" ry="7.5" fill="#F5F6F7"/>
+ <ellipse cx="34" cy="129" rx="7" ry="10" fill="#F5F6F7" transform="rotate(18 34 129)"/><ellipse cx="86" cy="129" rx="7" ry="10" fill="#F5F6F7" transform="rotate(-18 86 129)"/>
+ <path d="M21 46L23 12Q25 6 31 10L53 27Z" fill="#F5F6F7"/><path d="M99 46L97 12Q95 6 89 10L67 27Z" fill="#F5F6F7"/>
+ <path d="M28 32L29 18L41 27ZM92 32L91 18L79 27Z" fill="#F7CDD5" stroke="none"/>
+ <ellipse cx="60" cy="60" rx="45" ry="38" fill="#F5F6F7"/>
+ <path d="M48 27Q60 23.5 72 27Q68 36 60 37Q52 36 48 27Z" fill="#DFE3EA" stroke="none"/><path d="M54 28v5M60 27v6M66 28v5" stroke="#CBD1DA" stroke-width="2" fill="none"/></g>`;
+const CAT_N=`<ellipse cx="43" cy="62" rx="3.4" ry="4.2" fill="#5E5246"/><ellipse cx="77" cy="62" rx="3.4" ry="4.2" fill="#5E5246"/><circle cx="44.3" cy="60.4" r="1.2" fill="#fff"/><circle cx="78.3" cy="60.4" r="1.2" fill="#fff"/><path d="M58 67.5h4l-2 2.2z" fill="#E9A2AF"/><path d="M55 71Q57.5 74 60 71Q62.5 74 65 71" fill="none" stroke="#5E5246" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="31" cy="73" rx="7.5" ry="4.5" fill="#F6B3C0" opacity=".6"/><ellipse cx="89" cy="73" rx="7.5" ry="4.5" fill="#F6B3C0" opacity=".6"/>`;
+const CAT_H=`<path d="M38 63Q43 57 48 63M72 63Q77 57 82 63" fill="none" stroke="#5E5246" stroke-width="2.1" stroke-linecap="round"/><path d="M58 67.5h4l-2 2.2z" fill="#E9A2AF"/><path d="M55 71Q60 78.5 65 71Z" fill="#EC9DAC" stroke="#5E5246" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="31" cy="73" rx="8" ry="5" fill="#F4A6B6" opacity=".8"/><ellipse cx="89" cy="73" rx="8" ry="5" fill="#F4A6B6" opacity=".8"/>`;
+const BEAR_BASE=`<g ${STROKE}>
+ <path d="M30 150C26 120 40 100 60 100C80 100 94 120 90 150Z" fill="#CFE3C9"/><path d="M36 142H84" fill="none" stroke="#BAD5B2" stroke-width="2.2"/>
+ <use href="#heartP" transform="translate(71 125) scale(.42)" fill="#F4B1C0" stroke="none"/>
+ <ellipse cx="45" cy="151" rx="12" ry="7.5" fill="#F2DCBA"/><ellipse cx="75" cy="151" rx="12" ry="7.5" fill="#F2DCBA"/>
+ <ellipse cx="34" cy="129" rx="7" ry="10" fill="#F2DCBA" transform="rotate(18 34 129)"/><ellipse cx="86" cy="129" rx="7" ry="10" fill="#F2DCBA" transform="rotate(-18 86 129)"/>
+ <circle cx="25" cy="28" r="14" fill="#F2DCBA"/><circle cx="95" cy="28" r="14" fill="#F2DCBA"/><circle cx="25" cy="28" r="7" fill="#FAEBD7" stroke="none"/><circle cx="95" cy="28" r="7" fill="#FAEBD7" stroke="none"/>
+ <ellipse cx="60" cy="60" rx="45" ry="38" fill="#F2DCBA"/><ellipse cx="60" cy="73" rx="15" ry="11" fill="#FFF5E6"/></g>`;
+const BEAR_N=`<ellipse cx="42" cy="60" rx="3.4" ry="4.2" fill="#5E5246"/><ellipse cx="78" cy="60" rx="3.4" ry="4.2" fill="#5E5246"/><circle cx="43.3" cy="58.4" r="1.2" fill="#fff"/><circle cx="79.3" cy="58.4" r="1.2" fill="#fff"/><ellipse cx="60" cy="68.5" rx="4.6" ry="3.4" fill="#8E7765"/><path d="M56 74.5Q60 78 64 74.5" fill="none" stroke="#5E5246" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="30" cy="72" rx="7.5" ry="4.5" fill="#F4AFB8" opacity=".55"/><ellipse cx="90" cy="72" rx="7.5" ry="4.5" fill="#F4AFB8" opacity=".55"/>`;
+const BEAR_H=`<path d="M37 61Q42 55 47 61M73 61Q78 55 83 61" fill="none" stroke="#5E5246" stroke-width="2.1" stroke-linecap="round"/><ellipse cx="60" cy="68.5" rx="4.6" ry="3.4" fill="#8E7765"/><path d="M55.5 74Q60 81 64.5 74Z" fill="#EC9DAC" stroke="#5E5246" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="30" cy="72" rx="8" ry="5" fill="#F4A6B6" opacity=".8"/><ellipse cx="90" cy="72" rx="8" ry="5" fill="#F4A6B6" opacity=".8"/>`;
+const cat=(h)=>CAT_BASE+(h?CAT_H:CAT_N), bear=(h)=>BEAR_BASE+(h?BEAR_H:BEAR_N);
+/* assistant placeholder: the little mushroom, look not final */
+const mush=(t,h)=>`<g ${STROKE}>
+ <ellipse cx="42" cy="100" rx="28" ry="4" fill="#000" opacity=".08" stroke="none"/>
+ <ellipse cx="28" cy="95" rx="9.5" ry="6" fill="${t.cap}"/><ellipse cx="56" cy="95" rx="9.5" ry="6" fill="${t.cap}"/>
+ <ellipse cx="9" cy="71" rx="6" ry="9.5" fill="#FFF7EA" transform="rotate(24 9 71)"/><ellipse cx="75" cy="71" rx="6" ry="9.5" fill="#FFF7EA" transform="rotate(-24 75 71)"/>
+ <rect x="10" y="36" width="64" height="58" rx="19" fill="#FFF7EA"/>
+ <path d="M2 47C11 31 27 14 42 12C57 14 73 31 82 47C80 55 4 55 2 47Z" fill="${t.cap}"/>
+ <circle cx="26" cy="33" r="4.5" fill="#FFFBF2" stroke="none"/><circle cx="52" cy="24" r="3.5" fill="#FFFBF2" stroke="none"/><circle cx="63" cy="38" r="3" fill="#FFFBF2" stroke="none"/></g>
+ ${h?`<path d="M28 70Q32 64.5 36 70M48 70Q52 64.5 56 70" fill="none" stroke="#5E5246" stroke-width="2" stroke-linecap="round"/><path d="M37.5 76Q42 84 46.5 76Z" fill="#EC9DAC" stroke="#5E5246" stroke-width="1.3" stroke-linejoin="round"/>`
+   :`<ellipse cx="32" cy="69" rx="3.2" ry="4" fill="#5E5246"/><ellipse cx="52" cy="69" rx="3.2" ry="4" fill="#5E5246"/><circle cx="33.2" cy="67.5" r="1.1" fill="#fff"/><circle cx="53.2" cy="67.5" r="1.1" fill="#fff"/><path d="M38 77Q42 80.5 46 77" fill="none" stroke="#5E5246" stroke-width="1.6" stroke-linecap="round"/>`}
+ <ellipse cx="23" cy="77" rx="6" ry="3.6" fill="#F6B3C0" opacity=".7"/><ellipse cx="61" cy="77" rx="6" ry="3.6" fill="#F6B3C0" opacity=".7"/>`;
+const can=`<g ${STROKE}><path d="M6 10H26L24 30H8Z" fill="#DCE9F3"/><path d="M26 14L38 6" stroke-width="3" stroke="#C9DCEA"/><path d="M36 4l5-2 1 6-5 1z" fill="#DCE9F3"/><path d="M10 10C10 2 22 2 22 10" fill="none"/></g>`;
+
+/* flowers: bloomed = a recorded day, bud = a planned day, gold = an important day, sprout = today */
+function flower(x,y,r,col,center='#FCE3A0',rot=0,stem=0,leaf='#B3D0A2'){
+  let p='';for(let i=0;i<5;i++)p+=`<ellipse cx="0" cy="${(-r*.6).toFixed(2)}" rx="${(r*.44).toFixed(2)}" ry="${(r*.6).toFixed(2)}" transform="rotate(${rot+i*72})" fill="${col}"/>`;
+  const s=stem?`<path d="M0 0Q${r*.3} ${stem*.5} 0 ${stem}" stroke="${leaf}" stroke-width="${Math.max(1.2,r*.16)}" fill="none" stroke-linecap="round"/><ellipse cx="${r*.42}" cy="${stem*.55}" rx="${r*.38}" ry="${r*.16}" fill="${leaf}" transform="rotate(-30 ${r*.42} ${stem*.55})"/>`:'';
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${s}${p}<circle r="${(r*.3).toFixed(2)}" fill="${center}"/><circle r="${(r*.12).toFixed(2)}" cx="${-r*.08}" cy="${-r*.08}" fill="#fff" opacity=".7"/></g>`;
+}
+const bud=(x,y,s=1,col='#F4C3CE')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 6V16" stroke="#A9CC98" stroke-width="1.6" stroke-linecap="round"/><path d="M0 5C-5 1-4-6 0-9C4-6 5 1 0 5Z" fill="${col}"/><path d="M0 7C-4 5-5 1-4-2L0 2L4-2C5 1 4 5 0 7Z" fill="#A9CC98"/></g>`;
+const sprout=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 8V0" stroke="#93C07F" stroke-width="1.8" stroke-linecap="round"/><path d="M0 0C-2-6-8-8-11-6C-9-2-4 0 0 0Z" fill="#9FCB8B"/><path d="M0 0C2-8 8-11 12-9C10-4 4-1 0 0Z" fill="#B8DBA4"/></g>`;
+function goldf(x,y,r){let p='';for(let i=0;i<8;i++)p+=`<ellipse cx="0" cy="${-r*.62}" rx="${r*.3}" ry="${r*.55}" transform="rotate(${i*45})" fill="#F6D98C"/>`;return `<g transform="translate(${x} ${y})">${p}<circle r="${r*.34}" fill="#E8B95A"/><use href="#sparkP" transform="translate(${r*1.05} ${-r*1.05}) scale(${r*.04})" fill="#E8C97A"/></g>`;}
+const rose=(x,y,s,c1,c2)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><circle r="5.2" fill="${c1}"/><circle r="3.2" cx=".4" cy="-.3" fill="${c2}" opacity=".8"/><path d="M-1.8-.2a2 2 0 1 1 2.4 2" stroke="${c1}" stroke-width="1" fill="none" opacity=".9"/></g>`;
+const leafE=(x,y,a,c,s=1)=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${4.5*s}" ry="${2.2*s}" fill="${c}" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+const boat=(s=1,letter=true,fill='#FFFDF8')=>`<g transform="scale(${s})" stroke="#B6A592" stroke-width="1.2" stroke-linejoin="round"><path d="M-22 2H22L15 12H-15Z" fill="${fill}"/><path d="M-22 2L0-4L22 2Z" fill="#F4EEE6"/><path d="M0-4V-22L-13 2Z" fill="${fill}"/><path d="M0-22L12 2L0-4Z" fill="#EFE7DC"/>${letter?`<rect x="-6" y="-12" width="11" height="8" rx="1" fill="#DCEAF6" transform="rotate(-8)"/><circle cx="0" cy="-8" r="1.6" fill="#E9A0B1" stroke="none"/>`:''}</g>`;
+
+/* the garden: one world shared by every page */
+function garden(t,o={}){
+  const id=t.k+(o.id||''),R=rnd(o.seed||7),night=!!t.night;
+  let s=`<defs><linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.s[0]}"/><stop offset=".42" stop-color="${t.s[1]}"/><stop offset=".66" stop-color="${t.s[2]}"/></linearGradient>
+   <radialGradient id="sun-${id}"><stop offset="0" stop-color="${t.sun}" stop-opacity=".95"/><stop offset=".3" stop-color="${t.sun}" stop-opacity=".5"/><stop offset="1" stop-color="${t.sun}" stop-opacity="0"/></radialGradient>
+   <linearGradient id="gr-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.g[0]}"/><stop offset="1" stop-color="${t.g[1]}"/></linearGradient></defs>
+   <rect width="390" height="844" fill="url(#sky-${id})"/>`;
+  if(night){
+    for(let i=0;i<46;i++){const x=R()*390,y=R()*430,r=R()*1.1+.35;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#FFF8E6" opacity="${(.45+R()*.55).toFixed(2)}"/>`;}
+    s+=`<circle cx="306" cy="178" r="120" fill="url(#sun-${id})" opacity=".55"/><circle cx="306" cy="178" r="24" fill="#FFF6DD"/><circle cx="317" cy="170" r="22" fill="${t.s[0]}" opacity=".96"/>`;
+  }else{
+    s+=`<circle cx="300" cy="236" r="170" fill="url(#sun-${id})"/><circle cx="300" cy="236" r="30" fill="#FFFBF0" opacity=".85"/>`;
+  }
+  // clouds
+  [[-6,176,1.5],[236,118,1.05],[286,318,.75],[40,330,.6]].forEach(([x,y,k],i)=>{s+=`<use href="#cloudP" transform="translate(${x} ${y}) scale(${k})" fill="${t.cloud}" opacity="${t.cloudA*(i%2?.8:1)}" filter="url(#soft)"/>`;});
+  // distant hills, mid hill with round bushes
+  s+=`<path d="M-10 462C60 432 140 438 214 452C286 466 340 446 400 432V600H-10Z" fill="${t.hf}"/>`;
+  for(let i=0;i<9;i++){const x=14+i*44+R()*16,y=452-Math.sin(i*.9)*6+R()*6;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(9+R()*6).toFixed(1)}" ry="${(7+R()*4).toFixed(1)}" fill="${t.hm}" opacity=".9"/>`;}
+  s+=`<path d="M-10 512C80 482 190 488 262 508C326 524 368 510 400 502V640H-10Z" fill="${t.hm}"/>`;
+  for(let i=0;i<6;i++){const x=30+i*68+R()*20;s+=`<ellipse cx="${x.toFixed(1)}" cy="${(500+R()*10).toFixed(1)}" rx="${(13+R()*7).toFixed(1)}" ry="${(10+R()*4).toFixed(1)}" fill="${t.bush}"/>`;}
+  // ground
+  s+=`<path d="M-10 574C70 548 150 544 212 552C292 562 344 550 400 540V844H-10Z" fill="url(#gr-${id})"/>`;
+  if(o.ground===false)return s;
+  // arch with climbing roses and fairy lights
+  const cx=195,cy=402,r=100;
+  s+=`<ellipse cx="195" cy="588" rx="128" ry="12" fill="#000" opacity="${night?.16:.06}"/>
+   <path d="M${cx-r} 586V${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}V586" fill="none" stroke="${t.archE}" stroke-width="12"/>
+   <path d="M${cx-r} 586V${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}V586" fill="none" stroke="${t.arch}" stroke-width="8.5"/>
+   <path d="M${cx-r+3} 586V${cy}A${r-3} ${r-3} 0 0 1 ${cx+r-3} ${cy}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>`;
+  const pts=[];for(let a=172;a>=8;a-=13)pts.push([cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)]);
+  [418,452,486,520].forEach(y=>{pts.push([cx-r,y]);pts.push([cx+r,y+14]);});
+  pts.forEach(([x,y],i)=>{const k=.85+R()*.55;s+=leafE(x+(R()-.5)*14,y+(R()-.5)*10,R()*180,t.leaf,1.1)+leafE(x+(R()-.5)*14,y+(R()-.5)*10,R()*180,t.leaf,.9);if(i%3!==2)s+=rose(x+(R()-.5)*8,y+(R()-.5)*6,k,i%2?t.rose:t.rose2,'#fff');});
+  // fairy lights
+  let lights='';for(let i=0;i<=10;i++){const u=i/10,x=(1-u)*(1-u)*103+2*(1-u)*u*195+u*u*287,y=(1-u)*(1-u)*398+2*(1-u)*u*452+u*u*398;lights+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${night?12:7}" fill="url(#bulb)"/><circle cx="${x.toFixed(1)}" cy="${(y+1).toFixed(1)}" r="2.3" fill="#FFE9AE" stroke="#E7C87C" stroke-width=".6"/>`;}
+  s+=`<path d="M103 398Q195 452 287 398" fill="none" stroke="${night?'#C9BEDC':'#CDBFA9'}" stroke-width=".9"/>${lights}`;
+  // bench (back slats behind the couple)
+  s+=`<g stroke="${t.archE}" stroke-width="1.3"><rect x="114" y="486" width="162" height="9" rx="4" fill="${t.arch}"/><rect x="114" y="503" width="162" height="9" rx="4" fill="${t.arch}"/><rect x="122" y="486" width="6" height="60" rx="2" fill="${t.arch}"/><rect x="262" y="486" width="6" height="60" rx="2" fill="${t.arch}"/></g>`;
+  const hug=o.hug,cl=hug?'translate(120 420) rotate(8 60 150)':o.nuz?'translate(130 420) rotate(5 60 150)':'translate(116 420)';
+  const br=hug?'translate(176 420) rotate(-9 60 150)':o.nuz?'translate(166 420) rotate(-6 60 150)':'translate(180 420)';
+  s+=`<g transform="${br} scale(.8)">${bear(o.happy)}</g><g transform="${cl} scale(.8)">${cat(o.happy)}</g>`;
+  s+=`<g stroke="${t.archE}" stroke-width="1.3"><rect x="108" y="540" width="174" height="11" rx="5" fill="${t.arch}"/><rect x="122" y="551" width="7" height="30" rx="2" fill="${t.arch}"/><rect x="261" y="551" width="7" height="30" rx="2" fill="${t.arch}"/></g>`;
+  // meadow: every flower is a day you two recorded
+  const flw=[];for(let i=0;i<46;i++){const x=R()*390,y=598+R()*94;if(o.clear&&x>300&&x<340&&y<650)continue;flw.push([x,y,i]);}
+  flw.sort((a,b)=>a[1]-b[1]).forEach(([x,y,i])=>{const k=(y-590)/100;s+=flower(x,y,4+k*5,t.flw[i%t.flw.length],'#FBE09A',R()*72,6+k*10,t.leaf);});
+  for(let i=0;i<30;i++){const x=R()*390,y=582+R()*120;s+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}q1-5 0-9M${(x+3).toFixed(1)} ${y.toFixed(1)}q-1-4 2-7" stroke="${t.leaf}" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/>`;}
+  // today: a sprout waiting to bloom
+  if(!o.noToday){s+=`<circle cx="318" cy="636" r="22" fill="url(#bulb)" opacity=".9"/>`+(o.bloomToday?flower(318,636,9,t.flw[0],'#FBE09A',10,12,t.leaf):sprout(318,642,1.2));}
+  // gardener mushroom + watering can
+  s+=`<g transform="translate(22 588) scale(.74)">${mush(t,o.happy)}</g><g transform="translate(86 640) scale(.8)">${can}</g>`;
+  // petals drifting
+  for(let i=0;i<12;i++){const x=R()*390,y=120+R()*360;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.2" ry="1.8" fill="${t.petal}" opacity="${(.55+R()*.4).toFixed(2)}" transform="rotate(${(R()*180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;}
+  if(hug||o.nuz){[[176,384,1.2],[212,368,.9],[156,360,.7],[230,396,.6],[192,342,.75]].forEach(([x,y,k])=>{s+=`<use href="#heartP" transform="translate(${x} ${y}) scale(${k})" fill="#F4A9BA" opacity=".9"/>`;});}
+  return s;
+}
+const grainRect=`<rect width="390" height="844" filter="url(#grain)" opacity=".18" style="mix-blend-mode:multiply"/>`;
+
+/* phone chrome */
+const SB=`<div class="sb"><span>10:24</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5L10.4 9a3.4 3.4 0 0 0-4.8 0Z"/><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5L15.6 3.4A10.7 10.7 0 0 0 .4 3.4l1.3 1.3A9 9 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.5L13 6a7.2 7.2 0 0 0-10 0l1.3 1.3c1-1 2.3-1.5 3.7-1.5Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" opacity=".45"/></svg></span></div><div class="island"></div><div class="hi"></div>`;
+const BACK=`<div class="cb glass" style="left:18px"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>`;
+const phone=(t,inner,extra='')=>`<div class="phone" style="${V(t)};${extra}">${inner}${SB}</div>`;
+const dev=p=>`<div class="device">${p}</div>`;
+
+/* duotone nav icons */
+const IC={
+ cal:t=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="19" height="17" rx="5" fill="${t.acc}" fill-opacity=".7"/><path d="M8.5 3.5v4M17.5 3.5v4M3.5 10.5h19"/>${flower(13,16.4,4.2,'#fff','#F2C66D')}</svg>`,
+ msg:t=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5Q13 10 24 6.5"/><g transform="rotate(-6 9 15)"><rect x="4.5" y="8.5" width="9" height="12" rx="2" fill="${t.acc}" fill-opacity=".7"/></g><g transform="rotate(7 18 14)"><rect x="14" y="8.5" width="8" height="10" rx="2" fill="#fff" fill-opacity=".5"/></g></svg>`,
+ slow:t=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h20l-4 5.5H7z" fill="${t.acc}" fill-opacity=".7"/><path d="M13 16V3.5L5.5 16M13 5.5L19.5 16"/><path d="M2 24.5q3-1.6 6 0t6 0 6 0 4 0"/></svg>`,
+ read:t=>`<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7C10 5 6.5 4.6 3.5 5.6V20.5C6.5 19.5 10 20 13 22Z" fill="${t.acc}" fill-opacity=".7"/><path d="M13 7C16 5 19.5 4.6 22.5 5.6V20.5C19.5 19.5 16 20 13 22Z"/></svg>`
+};
+const NAV=t=>`<nav class="nav glass"><div class="it">${IC.cal(t)}<span>日历</span></div><div class="it">${IC.msg(t)}<span>留言板</span><i class="dot"></i></div><div class="it">${IC.slow(t)}<span>慢信</span><i class="dot"></i></div><div class="it">${IC.read(t)}<span>共读</span></div></nav>`;
+const CLOUD=(t,label,icon,on)=>`<div class="cl"><svg viewBox="0 -2 84 44" preserveAspectRatio="none"><use href="#cloudP" fill="${on?t.acc:'rgba(255,255,255,.86)'}" style="filter:drop-shadow(0 8px 10px rgba(60,48,40,.16))"/></svg><span>${icon}${label}</span></div>`;
+const ICH={
+ cheers:t=>`<svg viewBox="0 0 20 20"><g stroke="#A8927F" stroke-width="1.2" stroke-linejoin="round"><rect x="3" y="8" width="7" height="9" rx="1.6" fill="${t.acc}" transform="rotate(-14 7 12)"/><rect x="10" y="8" width="7" height="9" rx="1.6" fill="${t.btn2}" transform="rotate(14 13 12)"/></g><path d="M8.6 5L9.3 3M11.4 5L10.7 3M10 5.2V2.6" stroke="#D9B45A" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+ hug:()=>`<svg viewBox="-10 -10 20 18"><use href="#heartP" fill="#F4A9BA"/></svg>`,
+ nuz:()=>`<svg viewBox="0 0 20 20"><g stroke="#A8927F" stroke-width="1.1"><circle cx="6.6" cy="11" r="5" fill="#F5F6F7"/><circle cx="13.4" cy="11" r="5" fill="#F2DCBA"/></g><ellipse cx="8.6" cy="12.8" rx="1.5" ry="1" fill="#F4A9B8"/><ellipse cx="11.4" cy="12.8" rx="1.5" ry="1" fill="#F4A9B8"/></svg>`
+};
+const AV=`<div class="cb glass av" style="left:18px"><svg viewBox="10 4 100 100"><rect x="0" y="0" width="120" height="120" fill="#DCEAF6"/>${cat()}</svg></div>`;
+const HANG=`<div class="cb glass" style="right:66px"><svg viewBox="0 0 24 24"><path d="M12 7.2a2 2 0 1 1 2 2c-1 .2-2 .9-2 2.1M12 11.3L3.6 17.4c-.6.5-.3 1.4.5 1.4h15.8c.8 0 1.1-.9.5-1.4L12 11.3"/></svg></div>`;
+const GEAR=`<div class="cb glass" style="right:18px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>`;
+
+/* ================= screens ================= */
+function home(t,o={}){
+  return phone(t,`<svg class="bg" viewBox="0 0 390 844">${garden(t,o)}${grainRect}</svg>
+   ${AV}${HANG}${GEAR}
+   <div class="htitle"><b>第 413 天</b><small>小满 · 阿远</small></div>
+   <div class="bubble glass" style="left:268px;top:404px;width:44px;height:28px"><i></i><i></i><i></i></div>
+   ${o.noToday||o.hug?'':`<div class="todaytag glass" style="left:${o.tagL||250}px;top:592px"><i></i>今天还没记录</div>`}
+   ${o.hug?`<div class="toast glass">${ICH.hug()}发送了抱抱</div>`:''}
+   <div class="clouds">${CLOUD(t,'干杯',ICH.cheers(t))}${CLOUD(t,'抱抱',ICH.hug(),o.hug)}${CLOUD(t,'贴贴',ICH.nuz())}</div>
+   ${NAV(t)}`);
+}
+/* sub pages share the sky; the garden sinks to the bottom like the camera moved */
+function subBg(t,o={}){
+  return `<svg class="bg" viewBox="0 0 390 844"><defs><linearGradient id="sb-${t.k}${o.id||''}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.s[0]}"/><stop offset=".35" stop-color="${t.s[1]}"/><stop offset=".75" stop-color="${t.night?'#3A3D6A':'#FBF6EF'}"/></linearGradient></defs><rect width="390" height="844" fill="url(#sb-${t.k}${o.id||''})"/>
+   <use href="#cloudP" transform="translate(-20 96) scale(1.2)" fill="#fff" opacity=".55" filter="url(#soft)"/><use href="#cloudP" transform="translate(270 150) scale(.8)" fill="#fff" opacity=".5" filter="url(#soft)"/>
+   ${o.meadow!==false?meadowStrip(t,o.mush):''}${grainRect}</svg>`;
+}
+function meadowStrip(t,withMush){
+  const R=rnd(31);let s=`<path d="M-10 790C80 770 180 772 250 782C320 792 360 780 400 774V844H-10Z" fill="${t.g[0]}"/>`;
+  for(let i=0;i<22;i++){const x=R()*390,y=790+R()*50;s+=flower(x,y,3.5+R()*3,t.flw[i%t.flw.length],'#FBE09A',R()*70,7,t.leaf);}
+  if(withMush)s+=`<g transform="translate(${withMush} 742) scale(.62)">${mush(t,true)}</g>`;
+  return s;
+}
+const DEC={rec:[1,2,4,5,7,8,10,11,13,14,15],plan:[18,26],ann:[24,30],today:16};
+function cellIcon(t,d){
+  if(d===DEC.today)return `<svg viewBox="-14 -16 28 28"><circle r="13" fill="url(#bulb)"/>${sprout(0,4,1)}</svg>`;
+  if(DEC.ann.includes(d))return `<svg viewBox="-14 -14 28 28">${goldf(0,0,10)}</svg>`;
+  if(DEC.plan.includes(d))return `<svg viewBox="-14 -14 28 28">${bud(0,-2,1.05)}</svg>`;
+  if(DEC.rec.includes(d))return `<svg viewBox="-14 -14 28 28">${flower(0,0,10,t.flw[d%5===0?2:d%3===0?1:0],'#FBE09A',d*11)}</svg>`;
+  return `<svg viewBox="-14 -14 28 28"><ellipse cx="0" cy="6" rx="3.2" ry="1.2" fill="#EEE8E0"/></svg>`;
+}
+function calendar(t){
+  let g='';const first=2;for(let i=0;i<first;i++)g+=`<div class="dim"><svg viewBox="-14 -14 28 28"></svg><span>${29+i}</span></div>`;
+  for(let d=1;d<=31;d++)g+=`<div class="${d===DEC.today?'today':''}">${cellIcon(t,d)}<span>${d}</span></div>`;
+  for(let d=1;d<=2;d++)g+=`<div class="dim"><svg viewBox="-14 -14 28 28"></svg><span>${d}</span></div>`;
+  return phone(t,`${subBg(t,{mush:300})}${BACK}<div class="ptitle">日历</div>
+   <div class="card" style="top:110px;padding:16px 12px 12px">
+     <div class="mh"><b>12月<small>2026</small></b><div class="ar"><span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div></div>
+     <div class="wk"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+     <div class="days">${g}</div>
+     <div class="lg"><span><svg viewBox="-9 -9 18 18">${flower(0,0,7,t.flw[0],'#FBE09A')}</svg>已记录</span><span><svg viewBox="-9 -11 18 18">${bud(0,-1,.8)}</svg>已规划</span><span><svg viewBox="-9 -9 18 18">${goldf(0,0,6.5)}</svg>重要日</span></div>
+   </div>
+   <div class="card rowx" style="top:540px;height:70px"><svg viewBox="-12 -12 24 24" width="24" height="24">${flower(0,0,10,t.flw[0],'#FBE09A')}</svg><div><div style="font-size:15.5px">这个月开了 11 朵花</div><div style="font-size:11.5px;color:#8A7D84">和 阿远 的第 413 天</div></div><div class="tag2" style="margin-left:auto;white-space:nowrap">12月24日 阿远生日<br>还有 8 天</div></div>
+   <div class="card rowx" style="top:622px;height:48px"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="#5E5246" stroke-width="1.7" stroke-linecap="round"><path d="M4 16V10M8.5 16V5M13 16V8M17 16V12"/></svg>周报<span style="font-size:12px;color:#8A7D84;margin-left:4px">本周开了 3 朵</span><span class="chev">›</span></div>
+   <div class="btn2" style="left:16px;width:173px;top:682px;background:var(--acc)">记录<small>记录每一天</small></div>
+   <div class="btn2" style="right:16px;width:173px;top:682px;background:var(--btn2)">规划<small>我们去哪里</small></div>`);
+}
+const PIN=c=>`<svg class="pin" viewBox="0 0 12 22"><rect x="2" y="0" width="8" height="20" rx="2" fill="#E7D3B6" stroke="#C8B293" stroke-width="1"/><circle cx="6" cy="12" r="2" fill="${c}"/></svg>`;
+function tag(t,x,y,rot,time){
+  return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0-18V2" stroke="#CDBFA9" stroke-width="1"/><rect x="-6" y="-22" width="12" height="14" rx="2" fill="#E7D3B6" stroke="#C8B293"/>
+   <g transform="translate(0 4)"><path d="M-46 8Q-46 0-38 0H38Q46 0 46 8V118Q46 126 38 126H-38Q-46 126-46 118Z" fill="#FFFCF5" style="filter:drop-shadow(0 12px 14px rgba(60,48,40,.18))"/>
+   <path d="M-46 8Q-46 0-38 0H38Q46 0 46 8V40L0 62L-46 40Z" fill="${t.accL}"/><path d="M-46 40L0 62L46 40" fill="none" stroke="${t.acc}" stroke-width="1.4"/>
+   <circle cy="62" r="11" fill="${t.accD}"/><use href="#heartP" transform="translate(0 63) scale(.55)" fill="#fff"/>
+   <text y="96" text-anchor="middle" font-size="12" fill="#5E5246" font-family="Noto Sans SC" font-weight="500">点开拆</text><text y="112" text-anchor="middle" font-size="10" fill="#A79BA2" font-family="Noto Sans SC">${time}</text></g></g>`;
+}
+function board(t){
+  const notes=[[16,454,'#FFFDF8','周五见！信已经在路上了，不许偷看邮戳 :)','12月15日',1,-1.2],[202,442,'#F4F8FC','早餐的煎蛋煎成了心形，可惜你没看到。','12月14日',0,1.2],[16,604,'#F6FAF2','下次一起去看那场展吧，我把时间查好了。','12月12日',0,.8],[202,586,'#FFF9F1','晚安，明天也要好好吃饭。','12月11日',1,-.8]];
+  return phone(t,`${subBg(t,{meadow:false})}
+   <svg class="bg" viewBox="0 0 390 844" style="z-index:2"><path d="M-4 128Q195 188 394 122" fill="none" stroke="#C9BBA6" stroke-width="1.4"/>${tag(t,128,156,-5,'12月16日 09:40')}${tag(t,272,154,4,'12月16日 08:02')}
+    ${[[40,140],[350,132]].map(([x,y])=>leafE(x,y,20,t.leaf,1.4)+rose(x+8,y-2,1,t.rose,'#fff')).join('')}</svg>
+   ${BACK}<div class="ptitle">留言板</div>
+   <div style="position:absolute;z-index:6;left:0;right:0;top:110px;text-align:center;font-family:var(--hand);font-size:15px;color:var(--ink)">阿远给你挂了 2 张，还没拆</div>
+   <div class="tabs glass" style="top:340px"><div>我的留言</div><div class="on">阿远的留言 <span class="bd">2</span></div></div>
+   <div class="chip glass" style="left:16px;top:394px"><svg viewBox="0 0 20 20"><path d="M4 15V10M8.5 15V5M13 15V8M17 15V12"/></svg>本周状态<svg viewBox="0 0 20 20" style="width:11px"><path d="M5 8l5 5 5-5"/></svg></div>
+   <div class="chip acc" style="right:16px;top:394px"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>写留言</div>
+   ${notes.map(([x,y,p,txt,d,h,rot])=>`<div class="note" style="left:${x}px;top:${y}px;--paper:${p};transform:rotate(${rot}deg)">${PIN(t.accD)}${txt}<div class="ft"><span>${d} · 已拆封</span>${h?`<svg viewBox="-10 -10 20 18"><use href="#heartP" fill="#EBA3B4"/></svg>`:''}</div></div>`).join('')}`);
+}
+function slow(t,o={}){
+  const p=o.p??.56;
+  return phone(t,`${subBg(t,{mush:24})}${BACK}<div class="ptitle">慢信</div>
+   <div class="card" style="top:110px;height:52px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:12.5px;color:#6B5F4F;border-radius:20px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#8A7D84" stroke-width="1.7" stroke-linecap="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg>慢信会走上几天才送达，等待本身也是信件的一部分。<span style="margin-left:auto;white-space:nowrap;color:var(--accD);font-weight:500">使用说明</span></div>
+   <div class="tabs glass" style="top:174px"><div class="on">阿远的信</div><div>小满的信</div></div>
+   <div class="card" style="top:228px;height:256px;padding:14px 16px">
+     <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">阿远的在途信件</b><small style="font-size:12px;color:#8A7D84">1 封</small></div>
+     <svg viewBox="0 0 326 150" width="326" height="150" style="display:block;margin-top:8px;overflow:visible" class="stream" data-p="${p}">
+       <rect width="326" height="150" rx="16" fill="${t.g[0]}" opacity=".55"/>
+       <path class="river" d="M26 24C90 6 120 70 170 70S262 34 300 126" fill="none" stroke="#D6E7F4" stroke-width="22" stroke-linecap="round"/>
+       <path d="M26 24C90 6 120 70 170 70S262 34 300 126" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 9" stroke-linecap="round" opacity=".9"/>
+       ${flower(60,58,5,t.flw[0],'#FBE09A',0,8,t.leaf)}${flower(132,112,6,t.flw[1],'#FBE09A',20,9,t.leaf)}${flower(248,104,5,t.flw[2],'#FBE09A',30,8,t.leaf)}${flower(210,26,5,t.flw[3],'#FBE09A',40,7,t.leaf)}
+       <g transform="translate(16 18)"><rect x="-10" y="-4" width="22" height="8" rx="2" fill="#E9D8BF" stroke="#C8B293"/><path d="M-6 4v8M8 4v8" stroke="#C8B293" stroke-width="2"/></g>
+       <text x="10" y="50" font-size="10.5" fill="#8A7D84" font-family="Noto Sans SC">12月13日 寄出</text>
+       <g transform="translate(300 130)"><path d="M-14 0V-14L0-24L14-14V0Z" fill="#FFFDF8" stroke="#C8B293" stroke-width="1.2"/><rect x="-4" y="-9" width="8" height="9" fill="${t.acc}"/></g>
+       <text x="316" y="102" text-anchor="end" font-size="10.5" fill="#8A7D84" font-family="Noto Sans SC">12月19日 送达</text>
+       <g class="boatpos">${boat(1.15)}</g>
+     </svg>
+     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px"><b style="font-size:14.5px;font-weight:500">No.07 预计 12月19日 送达</b><span class="cd"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>还有 2 天 21 小时</span></div>
+   </div>
+   <div class="card hist" style="top:498px;padding:12px 16px 4px">
+     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px"><b style="font-size:15px">阿远的历史信件</b><small style="font-size:12px;color:#8A7D84">共 6 封已到达</small></div>
+     <div class="r"><svg viewBox="-20 -26 40 40">${boat(.8,true,t.accL)}</svg><div class="t">No.06 已于 12月14日 送达<small>还没拆</small></div><span class="go a">拆开看看 →</span></div>
+     <div class="r"><svg viewBox="-20 -15 40 30"><rect x="-16" y="-10" width="32" height="21" rx="3" fill="#F4F1EC" stroke="#CFC4B8" stroke-width="1.2"/><path d="M-15-9L0 3L15-9" fill="none" stroke="#CFC4B8" stroke-width="1.2"/></svg><div class="t">No.05<small>11月28日 送达</small></div><span class="go">已拆开过，再看看 →</span></div>
+     <div class="r"><svg viewBox="-20 -15 40 30"><rect x="-16" y="-10" width="32" height="21" rx="3" fill="#F4F1EC" stroke="#CFC4B8" stroke-width="1.2"/><path d="M-15-9L0 3L15-9" fill="none" stroke="#CFC4B8" stroke-width="1.2"/></svg><div class="t">No.04<small>10月30日 送达</small></div><span class="go">已拆开过，再看看 →</span></div>
+   </div>
+   <div class="cta"><svg viewBox="0 0 24 24"><path d="M5 19l2-6L16 4l4 4-9 9z"/></svg>写一封信</div>`);
+}
+function letter(t){
+  return phone(t,`<div style="position:absolute;inset:0;filter:blur(7px) saturate(.9);transform:scale(1.04)">${slow(t).replace('class="phone"','class="phone" style="border-radius:0"')}</div>
+   <div style="position:absolute;inset:0;z-index:7;background:linear-gradient(rgba(70,60,90,.35),rgba(50,40,70,.5))"></div>
+   <div class="paper"><svg class="fold" viewBox="0 0 338 566" preserveAspectRatio="none"><path d="M169 0V566M0 283H338" stroke="#F3ECE2" stroke-width="1.2" fill="none"/></svg>
+     <div style="position:relative">
+     <svg viewBox="-16 -16 32 32" width="34" height="34" style="position:absolute;right:0;top:398px;opacity:.85">${flower(0,0,12,t.flw[0],'#FBE09A',12,0)}</svg>
+     <div class="ph">No.06 · 阿远寄出于 12月9日 · 在路上走了 5 天</div>
+     <div class="pb"><p class="to">小满：</p><p>今天路过我们第一次见面的那家面包店，老板还记得你，问我那个爱吃肉松小贝的人怎么没来。</p><p>写这封信的时候是第 406 天。等你拆开，应该已经过了一个星期了吧。慢一点也好，这几天我每天都在想你。</p><p>周五见。</p></div>
+     <div class="ps">阿远 · 12月9日</div></div>
+   </div>
+   <div class="pbtn">收好了</div>`);
+}
+function tonePage(t,sel){
+  const S=T[sel];
+  return phone(t,`${subBg(t,{meadow:false})}${BACK}<div class="ptitle">色调</div>
+   <div class="card" style="top:110px;padding:8px;border-radius:26px"><svg viewBox="20 312 350 236" style="display:block;width:100%;height:auto;border-radius:19px">${garden(S,{id:'pv',seed:7})}</svg>
+     <div style="display:flex;align-items:center;gap:8px;padding:10px 6px 4px;${V(S)}"><span style="height:30px;border-radius:15px;padding:0 14px;display:flex;align-items:center;font-size:12.5px;background:var(--acc)">记录</span><span style="height:30px;border-radius:15px;padding:0 14px;display:flex;align-items:center;font-size:12.5px;background:var(--btn2)">规划</span><span class="bd" style="margin-left:4px">2</span><span style="margin-left:auto;font-size:12px;color:#8A7D84">${S.name} · ${S.sky}</span></div></div>
+   <div class="tones" style="top:418px">${Object.values(T).map(x=>`<div class="tone ${x.k===sel?'on':''}" style="${V(x)}"><div class="th"><svg viewBox="0 140 390 240" preserveAspectRatio="xMidYMid slice">${garden(x,{id:'th',ground:false,seed:3})}</svg></div><b>${x.name} · ${x.sky}${x.def?'（默认）':''}</b><small>${{cream:'暖白拱门，米色按钮',sakura:'原版主色，粉玫瑰',mint:'白花，薄荷按钮',mist:'晚霞，蓝按钮',lilac:'星空和灯串，夜里用'}[x.k]}</small>${x.k===sel?'<span class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg></span>':''}</div>`).join('')}</div>`);
+}
+
+/* ================= boards ================= */
+const fig=(ov,tag,title,body,ph)=>`<figure data-ov="${ov}">${dev(ph)}<figcaption><h3><i>${tag}</i>${title}</h3><ul class="pts">${body}</ul></figcaption></figure>`;
+const mini=(ph,z,w)=>`<div class="mini" style="width:${390*z}px;height:${844*z}px"><div class="z" style="transform:scale(${z})">${ph}</div></div>`;
+const C=T.cream;
+const html=[];
+
+html.push(`<section class="board" id="e0"><div class="row" style="gap:56px;align-items:center">
+ <div style="width:520px"><div class="kicker">LOME · 界面草稿 v0.5 · 2026-12-16</div>
+  <h2 style="font-family:var(--hand);font-size:54px;line-height:1.2;margin:10px 0 18px;color:#4F4539">我们的花园</h2>
+  <p style="font-size:16px;line-height:1.9">参考 Mymory 的做法重新画了一版：整个 App 用一个隐喻贯穿——<b>你们一起照顾的小花园</b>。每记录一天，花园里就多开一朵花；留言挂在花架上，慢信是顺着小溪漂过来的纸船。</p>
+  <div class="panel" style="margin-top:24px"><h4>这一版想解决的</h4><ul class="pts">
+   <li><b>更唯美：</b>去掉蜡笔描边和满屋子的家具，换成干净的天空、远山和花；插画留白多，界面只放必要的东西。</li>
+   <li><b>更连贯：</b>四个页面都长在同一个花园里，换页像移镜头，不是整页弹出来。</li>
+   <li><b>记录看得见：</b>记了多少天，就开了多少朵花，日历就是一张花开的月历。</li>
+   <li><b>丝滑：</b>这版是静态草稿，动效用分镜说明（见「动效」那张）。你满意了再做能点的演示。</li></ul></div>
+  <p style="font-size:12.5px;color:#8A7D84;margin-top:16px">保留：底部导航四项、干杯/抱抱/贴贴、原版的所有文案和数据结构、5 套色调。小助手仍用小蘑菇占位。</p></div>
+ ${mini(home(C),.78)}${mini(home(T.lilac,{seed:7}),.78)}</div></section>`);
+
+html.push(`<section class="board" id="e1"><div class="bh"><div class="kicker">参考 · MYMORY</div><h2>从 Mymory 学什么，不学什么</h2><p>Mymory 是一款自我关照日记 App（开发者 Nuttycode）。我这边打不开它的商店页，也没看到截图，下面是根据商店描述、用户评测和使用心得整理的。<b>具体到画面和动效的细节需要你或朋友拿实机对一下。</b></p></div>
+ <div class="row" style="gap:28px">
+  <div class="panel" style="width:420px"><h4>它是怎么做的</h4><ul class="pts">
+   <li><b>一个隐喻贯穿全程：</b>你的内心是一片森林。每天种一棵树，像发消息一样对树说话，树把你说的整理成日记，还会回你几句。</li>
+   <li><b>记录会长成看得见的东西：</b>树的样子随当天心情变化；月历用一棵棵心情树来表示，月底能看到这个月的心情占比。</li>
+   <li><b>通过角色来交互：</b>小鸟把匿名的日记带到别人的森林，再把回信带回来停在你的树上；每天早上还能打开一颗"幸运橡果"。</li>
+   <li><b>安静、干净：</b>评价里反复出现"介面乾淨""插图简单可爱""清新"；写日记时有配乐和自然声。</li>
+   <li><b>节奏慢：</b>每天只能种一棵树，周一自动出周报。</li></ul></div>
+  <div class="panel" style="width:520px"><h4>Lome v0.5 怎么借</h4><table class="map"><tr><th>Mymory</th><th>Lome v0.5</th></tr>
+   <tr><td>森林 / 每天一棵树</td><td><b>我们的花园 / 每记录一天开一朵花</b>：两个人一起照顾，比一个人的森林更像情侣 App</td></tr>
+   <tr><td>心情树月历</td><td><b>花开月历</b>：只用现有的"已记录 / 已规划 / 重要日"——花、花苞、金色的花，<b>不新增心情字段</b></td></tr>
+   <tr><td>小鸟送信</td><td><b>纸船顺着小溪漂</b>：在途进度就是纸船在溪上的位置；拆信时纸船展开成信纸</td></tr>
+   <tr><td>挂在树上的回信</td><td><b>挂在花架上的留言</b>：没拆的留言用夹子挂着，轻轻晃</td></tr>
+   <tr><td>树的回应</td><td><b>小蘑菇</b>当园丁（形象待定），这版不加对话面板</td></tr>
+   <tr><td>配乐和自然声</td><td><span class="tagk try">可以试</span>不在这版范围</td></tr></table></div>
+  <div class="panel" style="width:300px"><h4>不照搬</h4><ul class="pts"><li>不用树当主角，不画小白鸟和橡果。</li><li>不用它的配色、截图和插画；这版所有插画都是新画的占位图。</li><li>不加它的匿名社交（把日记发给陌生人）——Lome 是两个人之间的 App。</li></ul>
+   <h4 style="margin-top:18px">参考来源</h4><div class="src">
+   <a href="https://apps.apple.com/cn/app/id6503250569">App Store：Mymory - 治愈心灵的日记</a><br>
+   <a href="https://play.google.com/store/apps/details?id=de.nuttyco.mymory">Google Play：Mymory: Journal Companion</a><br>
+   <a href="https://vocus.cc/article/68394796fd89780001f72719">vocus：Mymory 日記 App 使用心得</a><br>
+   <a href="https://pensieve.wangxindi.org/2026/07/28/2026-07-28-mymory/">Albus' Pensieve：终于养成记日记的习惯</a><br>
+   <a href="https://www.threads.com/@_fl980315/post/DKRu0OeJoHV">Threads：Mymory 使用分享</a></div></div>
+ </div></section>`);
+
+const SCR=[
+ ['S1 首页','S1','首页 · 我们的花园',`<li><span class="tagk new">新</span>首页是一座小花园：拱门、长椅、远山和天空，<b>没有家具、没有描边</b>，留白更多。</li><li><span class="tagk new">新</span>草地上每朵花是你们记录过的一天；右下角发光的芽是"今天"，点它直接去记录。</li><li><span class="tagk keep">沿用</span>顶部头像、换形象、设置；聊天气泡；干杯/抱抱/贴贴云朵；底部导航四项。</li><li>小蘑菇拿着水壶当园丁，点它会说一句话（同 v0.4）。</li>`,home(C)],
+ ['S2 抱抱','S2','点「抱抱」之后',`<li>两个角色靠在一起，心形从拱门下飘起来，灯串亮一下。</li><li>按下的云朵换成主色；顶部提示"发送了抱抱"，和原版的提示文字一致。</li><li>动效：靠近用弹簧（约 450ms），心形向上飘 1.2 秒后淡出。</li>`,home(C,{hug:true,happy:true,noToday:true})],
+ ['S3 日历','S3','日历 · 花开月历',`<li><span class="tagk new">新</span>每个记录过的日子是一朵花，规划的是花苞，重要日是金色的花，今天是一颗发光的芽。</li><li><span class="tagk new">新</span>"这个月开了 11 朵花"——就是原版的"本月已记录 11 天"，换了个说法。</li><li><span class="tagk keep">沿用</span>月份切换、点日期弹出的操作、周报、记录/规划按钮、"和 阿远 的第 413 天"。</li>`,calendar(C)],
+ ['S4 留言板','S4','留言板 · 花架上的挂签',`<li><span class="tagk new">新</span>没拆的留言挂在顶部的花架绳上，带封蜡，轻轻晃；点开时挂签翻下来变成卡片。</li><li><span class="tagk new">新</span>拆过的留言用小木夹夹着，手写字，纸色各不相同。</li><li><span class="tagk keep">沿用</span>我的留言 / 阿远的留言、未读数、本周状态、写留言。</li>`,board(C)],
+ ['S5 慢信','S5','慢信 · 顺着小溪漂的纸船',`<li><span class="tagk new">新</span>在途的信是一只纸船，从阿远的码头漂到小满家门口；船在溪上的位置就是进度。</li><li><span class="tagk keep">沿用</span>预计送达时间、倒计时、历史信件、"拆开看看 →""已拆开过，再看看 →"、使用说明、写一封信。</li><li>没拆的信在列表里也画成纸船，拆过的变回信封。</li>`,slow(C)],
+ ['S6 读信','S6','拆信 · 纸船展开成信纸',`<li><span class="tagk new">新</span>点"拆开看看"：纸船靠岸 → 展开 → 摊平成信纸，信纸上留着淡淡的折痕。</li><li>背景是虚化的慢信页，信纸角上压着一朵小花。</li><li><span class="tagk keep">沿用</span>信的内容、署名和"收好了"；动画总长参考原版拆信页（约 1.6–1.7 秒）。</li>`,letter(C)],
+ ['S7 色调','S7','设置 · 色调',`<li><span class="tagk new">新</span>v0.4 的 5 套色调保留，现在连天色一起换：清晨、樱花、初夏、黄昏、星夜。</li><li>上面是实时预览，选中的这里是「薰衣草 · 星夜」。</li><li>换的是天空、花、拱门上的玫瑰和按钮颜色；角色、布局和文字不变。</li>`,tonePage(C,'lilac')]
+];
+html.push(`<section class="board" id="eov"><div class="bh"><div class="kicker">总览</div><h2>七个画面</h2><p>点底部导航进各个页面的结构不变。每个页面都长在同一座花园里：首页看全景，日历是花圃，留言板是花架，慢信是小溪。</p></div><div class="row" style="gap:22px">${SCR.map(([ov,tg,ti,b,ph])=>`<div class="fl">${mini(ph,.42)}<div class="cap"><b>${tg} ${ti.split(' · ')[0]}</b></div></div>`).join('')}</div></section>`);
+html.push(`<section class="board" id="e2"><div class="bh"><div class="kicker">首页</div><h2>首页 · 我们的花园</h2><p>和 v0.4 的客厅相比，这一版把东西减到最少：一座拱门、一张长椅、两个人、一片草地。天空和远山负责"唯美"，草地上的花负责"我们记录过的日子"。</p></div><div class="row">${SCR.slice(0,2).map(x=>fig(...x)).join('')}</div></section>`);
+html.push(`<section class="board" id="e3"><div class="bh"><div class="kicker">日历 · 留言板</div><h2>花开月历和花架挂签</h2><p>页面的天空接着首页往下延伸，底部还能看到一点草地——像镜头从花园全景往下移到了花圃。数据和原版完全一样，只是换了表现。</p></div><div class="row">${SCR.slice(2,4).map(x=>fig(...x)).join('')}</div></section>`);
+html.push(`<section class="board" id="e4"><div class="bh"><div class="kicker">慢信</div><h2>纸船和拆信</h2><p>"等待本身也是信件的一部分"——这一版把等待画出来：纸船在小溪上慢慢漂，越接近送达越靠近家门口。</p></div><div class="row">${SCR.slice(4,6).map(x=>fig(...x)).join('')}</div></section>`);
+
+/* motion storyboard */
+const camFrame=(dy,s,op,calOp)=>`<div class="phone" style="${V(C)}"><svg class="bg" viewBox="0 0 390 844"><g transform="translate(195 ${640-dy}) scale(${s}) translate(-195 -640)">${garden(C,{id:'m'+dy})}</g>${grainRect}</svg><div style="opacity:${op}">${AV}${HANG}${GEAR}<div class="htitle"><b>第 413 天</b><small>小满 · 阿远</small></div><div class="clouds">${CLOUD(C,'干杯',ICH.cheers(C))}${CLOUD(C,'抱抱',ICH.hug())}${CLOUD(C,'贴贴',ICH.nuz())}</div>${NAV(C)}</div>${calOp?`<div style="position:absolute;inset:0;opacity:${calOp}">${calendar(C).replace('class="phone"','class="phone" style="background:transparent"')}</div>`:''}${SB}</div>`;
+const sqFrame=inner=>`<div class="sq"><svg viewBox="-40 -48 80 80"><rect x="-40" y="-48" width="80" height="80" fill="#F4F8F0"/><ellipse cx="0" cy="18" rx="22" ry="5" fill="#E6DCCB"/>${inner}</svg></div>`;
+const unfold=k=>`<div class="sq"><svg viewBox="-40 -40 80 80"><rect x="-40" y="-40" width="80" height="80" fill="#EEF3F8"/>${k===0?`<g transform="translate(0 8)">${boat(1.3,false)}</g><circle cx="0" cy="-6" r="26" fill="url(#bulb)" opacity=".6"/>`:k===1?`<g stroke="#B6A592" stroke-width="1.1" stroke-linejoin="round"><path d="M-26 10L0-14L26 10L14 20H-14Z" fill="#FFFDF8"/><path d="M-26 10L0 2L26 10" fill="none"/><path d="M0-14V2" fill="none"/></g>`:k===2?`<g stroke="#B6A592" stroke-width="1.1" stroke-linejoin="round"><path d="M-24-22H24V24H-24Z" fill="#FFFDF8" transform="skewX(-6) scale(1,.8)"/><path d="M0-18V20M-24 0H24" stroke="#EFE6DA"/></g>`:`<g><rect x="-22" y="-30" width="44" height="58" rx="2" fill="#FFFCF6" stroke="#E2D8CB"/><path d="M-15-20H12M-15-12H15M-15-4H10M-15 4H14M-15 12H6" stroke="#B9AC9F" stroke-width="1.4" stroke-linecap="round"/></g>`}</svg></div>`;
+html.push(`<section class="board" id="e5"><div class="bh"><div class="kicker">动效 · 丝滑从哪里来</div><h2>三段关键动效（分镜）</h2><p>静态草稿看不出"丝滑"，所以把三段最关键的动效拆成分镜，标上时长和节奏。你满意了这套方向，下一步做能点的演示稿来验证手感。</p></div>
+ <div class="lab">① 首页 → 日历：镜头往下移进花圃，不是整页弹出</div>
+ <div class="row" style="gap:16px;margin-bottom:34px">
+  <div class="fl">${mini(home(C),.36)}<div class="cap"><b>0ms</b>点「日历」</div></div><div class="arrow">→</div>
+  <div class="fl">${mini(camFrame(150,1.08,.35,0),.36)}<div class="cap"><b>120ms</b>按钮和标题淡出<br>花园往上移、放大</div></div><div class="arrow">→</div>
+  <div class="fl">${mini(camFrame(320,1.35,0,.45),.36)}<div class="cap"><b>260ms</b>草地铺满屏幕<br>月历卡片浮上来</div></div><div class="arrow">→</div>
+  <div class="fl">${mini(calendar(C),.36)}<div class="cap"><b>420ms</b>落定，花一朵朵<br>依次出现（每朵错开 12ms）</div></div>
+  <div class="panel" style="width:430px;margin-left:18px"><h4>为什么这样更"丝滑"</h4><ul class="pts"><li>背景从头到尾是同一张天空，<b>没有白屏和整页滑动</b>，眼睛只跟着花园移动。</li><li>返回时倒着播；在页面左边缘往右拖，镜头跟着手指慢慢往回移，松手按速度落位。</li><li>首页的"今天的芽"会一路飞到日历的 16 号上（共享元素）。</li></ul></div>
+ </div>
+ <div class="lab">② 记录一天：种子落下 → 发芽 → 开花（弹簧，可被打断）</div>
+ <div class="row" style="gap:16px;margin-bottom:34px">
+  ${[['0ms','点"记录"并保存',`<circle cx="0" cy="-30" r="3" fill="#C9A77E"/>`],['140ms','种子落地',`<circle cx="0" cy="15" r="3" fill="#C9A77E"/><path d="M-6 12l-4-3M6 12l4-3" stroke="#D8CDBE" stroke-width="1.2" stroke-linecap="round"/>`],['260ms','冒芽',sprout(0,14,1.6)],['420ms','开花，略微放大（1.12）',flower(0,-4,15,C.flw[0],'#FBE09A',0,20,C.leaf)],['600ms','回弹落定（1.0）',flower(0,-2,13.4,C.flw[0],'#FBE09A',0,18,C.leaf)]].map(([a,b,c],i)=>`${i?'<div class="arrow">→</div>':''}<div class="fl">${sqFrame(c)}<div class="cap"><b>${a}</b>${b}</div></div>`).join('')}
+  <div class="panel" style="width:330px;margin-left:18px"><h4>节奏</h4><svg viewBox="0 0 280 90" width="280" height="90"><path d="M10 80H270M10 80V10" stroke="#E6DED6"/><path d="M10 80C60 80 80 8 120 14S170 34 200 30 250 30 270 30" fill="none" stroke="${C.accD}" stroke-width="2"/><text x="272" y="27" font-size="10" fill="#8A7D84" text-anchor="end">落定</text><text x="122" y="10" font-size="10" fill="#8A7D84">略过头</text></svg><p>所有出现、按下、开花都用同一组弹簧（阻尼约 0.75，约 400–600ms），而不是固定时长的线性动画。</p></div>
+ </div>
+ <div class="lab">③ 拆慢信：纸船靠岸 → 展开 → 摊平成信纸（约 1.6s，参考原版拆信页）</div>
+ <div class="row" style="gap:16px">
+  <div class="fl">${mini(slow(C,{p:.97}),.36)}<div class="cap"><b>0ms</b>点「拆开看看 →」<br>纸船漂到家门口</div></div><div class="arrow">→</div>
+  ${[['300ms','船靠岸，发一下光'],['700ms','船帆放倒，船身打开'],['1100ms','摊平，折痕还在']].map(([a,b],i)=>`<div class="fl">${unfold(i)}<div class="cap"><b>${a}</b>${b}</div></div><div class="arrow">→</div>`).join('')}
+  <div class="fl">${mini(letter(C),.36)}<div class="cap"><b>1600ms</b>信纸放大到全屏<br>字一行行淡入</div></div>
+ </div>
+ <div class="row" style="gap:24px;margin-top:40px">
+  <div class="panel" style="width:640px"><h4>把"丝滑"拆成五条规则</h4><ul class="pts">
+   <li><b>换页像移镜头：</b>四个页面共用一个花园背景，进页面是镜头移动，不是整页弹出。</li>
+   <li><b>共享元素：</b>今天的芽 → 日历 16 号；纸船 → 信纸；挂签 → 留言卡片。</li>
+   <li><b>弹簧代替固定时长：</b>一套参数用到底，动画中途可以被下一次点击或手势打断，不会卡住等它播完。</li>
+   <li><b>跟手：</b>返回、下拉、拖动时画面跟着手指，松手按速度落位。</li>
+   <li><b>环境微动：</b>云、花瓣、灯串、溪水一直很慢地动（周期 6–12 秒，幅度 2–6px）；系统开了"减弱动态效果"就全部停掉。</li></ul></div>
+  <div class="panel" style="width:620px"><h4>落到 Flutter 上 <em>需要你确认</em></h4><ul class="pts">
+   <li><b>换页（架构改动）：</b>原版每个功能是 Navigator.push 推一个新页面。要做"同一个世界移镜头"，需要一个共用背景的外壳（Stack + 自定义路由转场）。影响首页和四个功能页的进出方式；风险是返回栈、系统返回手势和深链接要重新验证。也可以先做轻量版：只加共享背景和自定义转场，不改路由结构。</li>
+   <li><b>共享元素：</b>Hero + 自定义飞行动画。</li>
+   <li><b>弹簧：</b>SpringSimulation，统一放在一个动效参数文件里。</li>
+   <li><b>花开、纸船展开：</b>建议用 Rive 或 Lottie，前提是插画先定稿。</li>
+   <li><b>性能：</b>同屏毛玻璃不超过 2–3 处；环境动画用 RepaintBoundary 隔开。</li></ul></div>
+ </div></section>`);
+
+html.push(`<section class="board" id="e6"><div class="bh"><div class="kicker">色调</div><h2>5 套色调，连天色一起换</h2><p>v0.4 的色调切换保留，默认仍是不粉的「奶油」。这一版每套色调对应一种天色，星夜那套适合晚上用。角色、布局、文字都不变。</p></div>
+ <div class="row" style="gap:22px">${Object.values(T).map(x=>`<div class="fl">${mini(home(x,{seed:7}),.5)}<div class="cap"><b>${x.name} · ${x.sky}${x.def?'（默认）':''}</b></div></div>`).join('')}</div>
+ <div class="row" style="margin-top:40px">${fig(...SCR[6])}<div class="panel" style="width:420px;align-self:center"><h4>待定</h4><ul class="pts"><li>两个人的色调是各选各的，还是共用一套？（建议各选各的）</li><li>要不要按手机的时间自动切换天色（白天清晨、晚上星夜）？<span class="tagk try">可以试</span></li></ul></div></div></section>`);
+
+html.push(`<section class="board" id="e7"><div class="bh"><div class="kicker">对比</div><h2>v0.4 → v0.5</h2><p>左边是 v0.4 演示稿的首页，右边是这一版。</p></div>
+ <div class="row" style="gap:40px">
+  <div class="fl"><div class="mini" style="width:312px;height:675px"><img src="ref/v04-home.png" style="width:312px;height:675px;display:block"></div><div class="cap"><b>v0.4 · 客厅</b></div></div>
+  <div class="fl">${mini(home(C),.8)}<div class="cap"><b>v0.5 · 花园</b></div></div>
+  <div style="display:flex;flex-direction:column;gap:18px;width:520px">
+   <div class="panel"><h4>变了什么</h4><ul class="pts"><li>画法：蜡笔描边和颗粒 → 干净的色块、柔和的渐变和很淡的纸纹。</li><li>场景：塞满家具的客厅 → 天空、远山、拱门和草地，留白多了很多。</li><li>记录：日历上的小圆点 → 花园里的花，记录多少天就开多少朵。</li><li>导航图标：插画图标 → 简洁的双色线性图标，导航栏变成悬浮的胶囊。</li><li>换页：推新页面 → 镜头在同一个花园里移动（见动效分镜）。</li></ul></div>
+   <div class="panel"><h4>没变的</h4><ul class="pts"><li>猫和熊、小蘑菇、Lome 的配色；底部导航四项和所有原版文案。</li><li>5 套色调，默认奶油。</li></ul></div>
+   <div class="panel"><h4>想听你和朋友的意见</h4><ul class="pts"><li>"花园"这个隐喻 OK 吗？还是更想要别的（星空、小岛……）？</li><li>记录：一个人记录就开花，还是两个人都记录才开一朵"双生花"？</li><li>要不要加环境音乐和自然声（Mymory 有）？</li></ul></div>
+  </div></div></section>`);
+
+document.getElementById('root').innerHTML=html.join('');
+/* put each paper boat on its stream */
+document.querySelectorAll('svg.stream').forEach(sv=>{const r=sv.querySelector('.river'),L=r.getTotalLength(),p=+sv.dataset.p,a=r.getPointAtLength(L*p),b=r.getPointAtLength(Math.min(L,L*p+2));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;sv.querySelector('.boatpos').setAttribute('transform',`translate(${a.x.toFixed(1)} ${(a.y+2).toFixed(1)}) rotate(${(ang*.35).toFixed(1)})`);});
+</script>
+</body>
+</html>
